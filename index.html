@@ -1,1 +1,90 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f5f2">
+    <title>GlucoDiario</title>
+    <link rel="stylesheet" href="./src/css/estilos.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="marca">GlucoDiario</div>
+        <p>Registro de mediciones</p>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="bienvenida">
+            <h1>Mi registro</h1>
+            <p>Un seguimiento organizado de las mediciones.</p>
+        </section>
+
+        <section class="tarjeta">
+            <h2>Nueva medición</h2>
+
+            <form id="formulario">
+
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" required>
+
+                <label for="hora">Hora</label>
+                <input type="time" id="hora" required>
+
+                <label for="valor">Valor de glucosa</label>
+                <input
+                    type="number"
+                    id="valor"
+                    min="1"
+                    step="any"
+                    placeholder="Ingresar valor"
+                    required
+                >
+
+                <label for="momento">Momento de la medición</label>
+                <select id="momento" required>
+                    <option value="">Seleccionar abreviatura</option>
+                    <option value="AY.">AY. — Ayuna</option>
+                    <option value="AY. H.">AY. H. — Ayuna con hipoglucemia</option>
+                    <option value="A. CN. H.">A. CN. H. — Antes de la cena con hipoglucemia</option>
+                    <option value="MA. S. G.">MA. S. G. — Mañana se subió la glucosa baja</option>
+                    <option value="TA. S. G.">TA. S. G. — Tarde se subió la glucosa baja</option>
+                    <option value="NO. S. G.">NO. S. G. — Noche se subió la glucosa baja</option>
+                    <option value="D. DSY.">D. DSY. — Después del desayuno</option>
+                    <option value="D. CN.">D. CN. — Después de la cena</option>
+                    <option value="H.">H. — Hipoglucemia (azúcar baja)</option>
+                </select>
+
+                <label for="observaciones">Observaciones</label>
+                <textarea
+                    id="observaciones"
+                    rows="3"
+                    placeholder="Observaciones adicionales..."
+                ></textarea>
+
+                <button type="submit" class="boton">
+                    Vista previa del registro
+                </button>
+
+            </form>
+
+            <p id="mensaje" class="mensaje" aria-live="polite"></p>
+        </section>
+
+        <section class="tarjeta informacion">
+            <h2>Historial</h2>
+            <p>Las mediciones aparecerán aquí cuando incorporemos la base de datos.</p>
+        </section>
+
+        <p class="aviso">
+            Versión inicial de prueba. Todavía no guarda mediciones.
+        </p>
+
+    </main>
+
+    <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>
