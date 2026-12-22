@@ -1,1 +1,6 @@
 
+{
+  "appId": "com.mariia.glucodiario",
+  "appName": "GlucoDiario",
+  "webDir": "dist"
+}
